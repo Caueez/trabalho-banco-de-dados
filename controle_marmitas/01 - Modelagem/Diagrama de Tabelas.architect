@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<architect-project version="1.0" appversion="1.0.9">
+ <project-name>Diagrama de Tabelas</project-name>
+ <print-settings numCopies="1" zoom="1.0" pageNumbersPrinted="true" orientation="1" paperWidth="612.0" paperHeight="792.0" leftBorder="50.0" rightBorder="50.0" topBorder="50.0" bottomBorder="50.0" />
+ <project-data-sources>
+  <data-source id="DS0">
+   <property key="Logical" value="PlayPen Database" />
+  </data-source>
+ </project-data-sources>
+ <source-databases>
+ </source-databases>
+ <target-database id="ppdb" dbcs-ref="DS0">
+  <table id="TAB1" populated="true" UUID="38f5496e-4b78-475f-b70f-4a7a974cb10c" name="Marmita" objectType="TABLE" physicalName="marmita" >
+   <remarks></remarks>
+   <folder id="FOLTAB11" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL2" populated="true" UUID="2c6db8c2-9919-42cc-a3ac-e8c1a839312b" autoIncrement="false" autoIncrementSequenceName="marmita_marmita_id_seq" defaultValue="" name="ID da Marmita" nullable="0" physicalName="marmita_id" precision="10" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL3" populated="true" UUID="e5672093-59c0-4a3d-a0f2-f8d97948becf" autoIncrement="false" autoIncrementSequenceName="marmita_nome_marmita_seq" defaultValue="" name="Nome da Marmita" nullable="0" physicalName="nome_marmita" precision="255" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL4" populated="true" UUID="7c769845-55a5-43f2-b85e-f993c1fc1d82" autoIncrement="false" autoIncrementSequenceName="marmita_disponivel_seq" defaultValue="" name="Disponibilidade" nullable="0" physicalName="disponivel" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="16" userDefinedTypeUUID="a26374aa-3026-4bb8-b564-eb2e186dfa5d" >
+     <remarks></remarks>
+    </column>
+    <column id="COL5" populated="true" UUID="866a72c5-be4a-49d8-925f-796a7ba8ab69" autoIncrement="false" autoIncrementSequenceName="marmita_preco_venda_seq" defaultValue="" name="Preço de Venda" nullable="0" physicalName="preco_venda" precision="6" referenceCount="1" scale="2" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL6" populated="true" UUID="1fe5141b-6b8f-40d8-b000-7c7d96b88022" autoIncrement="false" autoIncrementSequenceName="tipo_marmita_tipo_marmita_id_seq" defaultValue="" name="ID do Tipo da Marmita" nullable="0" physicalName="tipo_marmita_id" precision="10" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL7" populated="true" UUID="ecdf1f00-25e5-441d-a646-a4fe8332d270" autoIncrement="false" autoIncrementSequenceName="receita_receita_id_seq" defaultValue="" name="ID da Receita" nullable="0" physicalName="receita_id" precision="10" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL8" populated="true" UUID="22f49331-5c09-4ac9-9678-dcf86e83e854" autoIncrement="false" autoIncrementSequenceName="marmita_data_criacao_seq" defaultValue="" name="Data de Criação" nullable="0" physicalName="data_criacao" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks></remarks>
+    </column>
+    <column id="COL9" populated="true" UUID="22d3c90f-2275-4152-a8a9-3a2418cfe6e4" autoIncrement="false" autoIncrementSequenceName="marmita_data_atualizacao_seq" defaultValue="" name="Data de Atualização" nullable="0" physicalName="data_atualizacao" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks></remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB13" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB12" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB14" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX10" populated="true" UUID="01eeb132-de99-4810-9e2d-142d2dad41e6" clustered="false" name="marmita_id" physicalName="MARMITA_ID" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC11" populated="true" UUID="ce38e11d-2429-413e-b9be-9e54d9e80415" ascendingOrDescending="UNSPECIFIED" column-ref="COL2" name="ID da Marmita" physicalName="marmita_id" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB12" populated="true" UUID="786e0505-ac33-4bdb-a517-d6023103867a" name="Tipo de Marmita" objectType="TABLE" physicalName="tipo_marmita" >
+   <remarks></remarks>
+   <folder id="FOLTAB121" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL13" populated="true" UUID="f59d3a53-5ba8-4d66-a971-45cd17aa9001" autoIncrement="false" autoIncrementSequenceName="tipo_marmita_tipo_marmita_id_seq" defaultValue="" name="ID do Tipo da Marmita" nullable="0" physicalName="tipo_marmita_id" precision="10" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL14" populated="true" UUID="02279c25-d672-466c-9d3f-2f5249fca737" autoIncrement="false" autoIncrementSequenceName="tipo_marmita_nome_tipo_seq" defaultValue="" name="Nome do Tipo" nullable="0" physicalName="nome_tipo" precision="255" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL15" populated="true" UUID="ba179e25-eab5-4e9d-a04b-ef7a083ba10e" autoIncrement="false" autoIncrementSequenceName="tipo_marmita_peso_marmita_seq" defaultValue="" name="Peso da Marmita" nullable="0" physicalName="peso_marmita" precision="6" referenceCount="1" scale="3" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL16" populated="true" UUID="69b85ff0-afc6-4bf3-b17e-f100835ed44c" autoIncrement="false" autoIncrementSequenceName="tipo_marmita_descricao_seq" defaultValue="" name="Descrição" nullable="0" physicalName="descricao" precision="255" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL17" populated="true" UUID="3fc4247d-8b19-48d1-bfd2-bc6f09c4d827" autoIncrement="false" autoIncrementSequenceName="tipo_marmita_ativo_seq" defaultValue="" name="Ativo" nullable="0" physicalName="ativo" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="16" userDefinedTypeUUID="a26374aa-3026-4bb8-b564-eb2e186dfa5d" >
+     <remarks></remarks>
+    </column>
+    <column id="COL18" populated="true" UUID="e07d9906-a3b1-49e6-a8b6-68605e73a6e8" autoIncrement="false" autoIncrementSequenceName="tipo_marmita_data_criacao_seq" defaultValue="" name="Data de Criação" nullable="0" physicalName="data_criacao" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks></remarks>
+    </column>
+    <column id="COL19" populated="true" UUID="474b24c9-11fb-4087-be83-0adbb5e94776" autoIncrement="false" autoIncrementSequenceName="tipo_marmita_data_atualizacao_seq" defaultValue="" name="Data de Atualização" nullable="0" physicalName="data_atualizacao" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks></remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB123" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB122" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB124" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX20" populated="true" UUID="139963cd-d216-4754-9798-f022b3052d13" clustered="false" name="tipo_marmita_id" physicalName="TIPO_MARMITA_ID" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC21" populated="true" UUID="71c64dce-d866-4573-ab17-741c5f4b2f9c" ascendingOrDescending="UNSPECIFIED" column-ref="COL13" name="ID do Tipo da Marmita" physicalName="tipo_marmita_id" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB22" populated="true" UUID="f17dc8d1-d630-46ae-b627-7135735529c6" name="Receita" objectType="TABLE" physicalName="receita" >
+   <remarks></remarks>
+   <folder id="FOLTAB221" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL23" populated="true" UUID="f06b30cc-8f63-49f4-9178-a19ced126c11" autoIncrement="false" autoIncrementSequenceName="receita_receita_id_seq" defaultValue="" name="ID da Receita" nullable="0" physicalName="receita_id" precision="10" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL24" populated="true" UUID="a5a90324-e992-414a-bb84-22f4313c5de7" autoIncrement="false" autoIncrementSequenceName="receita_nome_receita_seq" defaultValue="" name="Nome da Receita" nullable="0" physicalName="nome_receita" precision="255" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL25" populated="true" UUID="d0b68885-4e22-4c19-bfef-a929ebf64b52" autoIncrement="false" autoIncrementSequenceName="receita_descricao_seq" defaultValue="" name="Descricão" nullable="0" physicalName="descricao" precision="255" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL26" populated="true" UUID="92e203e8-f7af-459a-9483-71892c0754f6" autoIncrement="false" autoIncrementSequenceName="receita_tempo_preparo_min_seq" defaultValue="" name="Tempo de Preparo em Minutos" nullable="0" physicalName="tempo_preparo_min" precision="5" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL27" populated="true" UUID="30c6a662-8729-49ed-b0ac-30de08b3857c" autoIncrement="false" autoIncrementSequenceName="receita_ativo_seq" defaultValue="" name="Ativo" nullable="0" physicalName="ativo" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="16" userDefinedTypeUUID="a26374aa-3026-4bb8-b564-eb2e186dfa5d" >
+     <remarks></remarks>
+    </column>
+    <column id="COL28" populated="true" UUID="8dd9b3c9-4a82-47ae-8bec-b9956750d2b0" autoIncrement="false" autoIncrementSequenceName="receita_data_criacao_seq" defaultValue="" name="Data de Criação" nullable="0" physicalName="data_criacao" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks></remarks>
+    </column>
+    <column id="COL29" populated="true" UUID="f8cca89b-7385-48fb-8c60-4272414acfbd" autoIncrement="false" autoIncrementSequenceName="receita_data_atualizacao_seq" defaultValue="" name="Data de Atualização" nullable="0" physicalName="data_atualizacao" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks></remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB223" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB222" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB224" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX30" populated="true" UUID="4757207f-05a0-431b-86bc-92d37dd2fdd1" clustered="false" name="receita_id" physicalName="RECEITA_ID" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC31" populated="true" UUID="50e602e3-a968-4d64-9a60-bead39eee63b" ascendingOrDescending="UNSPECIFIED" column-ref="COL23" name="ID da Receita" physicalName="receita_id" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB32" populated="true" UUID="5038b5d6-0976-4ba4-bd81-53c6c622b558" name="Ingrediente" objectType="TABLE" physicalName="ingrediente" >
+   <remarks></remarks>
+   <folder id="FOLTAB321" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL33" populated="true" UUID="6037482b-d00b-4e4d-ac08-d40f9c40a26a" autoIncrement="false" autoIncrementSequenceName="ingrediente_ingrediente_id_seq" defaultValue="" name="ID do Ingrediente" nullable="0" physicalName="ingrediente_id" precision="10" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL34" populated="true" UUID="037e5324-219e-4ffe-88f7-e58ca72e684c" autoIncrement="false" autoIncrementSequenceName="ingrediente_nome_ingrediente_seq" defaultValue="" name="Nome do Ingrediente" nullable="0" physicalName="nome_ingrediente" precision="255" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL35" populated="true" UUID="9f29e311-fa21-434f-b2c2-88840cb20e11" autoIncrement="false" autoIncrementSequenceName="ingrediente_unidade_medida_seq" defaultValue="" name="Unidade de Medida" nullable="0" physicalName="unidade_medida" precision="2" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL36" populated="true" UUID="b50779a0-e27f-40a4-b041-735c51e71ef4" autoIncrement="false" autoIncrementSequenceName="ingrediente_preco_unitario_seq" defaultValue="" name="Preço Unitario" nullable="0" physicalName="preco_unitario" precision="10" referenceCount="1" scale="4" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL37" populated="true" UUID="a6587ab9-5f5a-4d85-b11a-ecaa2bf3f1d3" autoIncrement="false" autoIncrementSequenceName="ingrediente_descricao_seq" defaultValue="" name="Descrição" nullable="0" physicalName="descricao" precision="255" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL38" populated="true" UUID="d8de9aa0-5511-4ce7-be0c-fcc697821b83" autoIncrement="false" autoIncrementSequenceName="ingrediente_ativo_seq" defaultValue="" name="Ativo" nullable="0" physicalName="ativo" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="16" userDefinedTypeUUID="a26374aa-3026-4bb8-b564-eb2e186dfa5d" >
+     <remarks></remarks>
+    </column>
+    <column id="COL39" populated="true" UUID="f66b094d-4941-4a57-8d9a-87e73415132d" autoIncrement="false" autoIncrementSequenceName="ingrediente_data_criacao_seq" defaultValue="" name="Data de Criação" nullable="0" physicalName="data_criacao" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks></remarks>
+    </column>
+    <column id="COL40" populated="true" UUID="272fd712-cb3c-4665-86aa-8d3c9df51c7c" autoIncrement="false" autoIncrementSequenceName="ingrediente_data_atualizacao_seq" defaultValue="" name="Data de Atualização" nullable="0" physicalName="data_atualizacao" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks></remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB323" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB322" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB324" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX41" populated="true" UUID="c9dfc4be-2096-4e2e-84de-74906b4fff91" clustered="false" name="ingrediente_id" physicalName="INGREDIENTE_ID" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC42" populated="true" UUID="585e4454-32ff-4b9e-b974-c6266c06186e" ascendingOrDescending="UNSPECIFIED" column-ref="COL33" name="ID do Ingrediente" physicalName="ingrediente_id" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB43" populated="true" UUID="2757c69a-d983-4ca7-8227-cbd76226d96e" name="Ingrediente da Receita" objectType="TABLE" physicalName="ingrediente_receita" >
+   <remarks></remarks>
+   <folder id="FOLTAB431" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL44" populated="true" UUID="6ddddd83-05e4-4fd6-a8c9-24c4651c670e" autoIncrement="false" autoIncrementSequenceName="ingrediente_receita_ingrediente_receita_id_seq" defaultValue="" name="ID do Ingrediente da Receita" nullable="0" physicalName="ingrediente_receita_id" precision="10" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL45" populated="true" UUID="75302296-f164-4393-8aff-90a809455d84" autoIncrement="false" autoIncrementSequenceName="ingrediente_receita_quantidade_seq" defaultValue="" name="Quantidade" nullable="0" physicalName="quantidade" precision="6" referenceCount="1" scale="3" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL46" populated="true" UUID="5b492fa5-eed4-48fe-85f5-f0c8c56b5b5a" autoIncrement="false" autoIncrementSequenceName="ingrediente_ingrediente_id_seq" defaultValue="" name="ID do Ingrediente" nullable="0" physicalName="ingrediente_id" precision="10" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL47" populated="true" UUID="2ef8e4cc-c075-4814-ac79-ff095222b0d6" autoIncrement="false" autoIncrementSequenceName="receita_receita_id_seq" defaultValue="" name="ID da Receita" nullable="0" physicalName="receita_id" precision="10" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL48" populated="true" UUID="9ff18fad-6462-4455-9455-1e0c8e2dded1" autoIncrement="false" autoIncrementSequenceName="ingrediente_receita_data_criacao_seq" defaultValue="" name="Data de Criação" nullable="0" physicalName="data_criacao" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks></remarks>
+    </column>
+    <column id="COL49" populated="true" UUID="fa1dd975-d914-4cd3-8876-007ebbaffdd3" autoIncrement="false" autoIncrementSequenceName="ingrediente_receita_data_atualizacao_seq" defaultValue="" name="Data de Atualização" nullable="0" physicalName="data_atualizacao" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks></remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB433" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB432" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB434" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX50" populated="true" UUID="48bf7b3d-8070-4c0c-a386-3fd1d4b4c07b" clustered="false" name="ingrediente_receita_id" physicalName="INGREDIENTE_RECEITA_ID" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC51" populated="true" UUID="1e224169-1b49-48b8-9037-3eb9ecc70c34" ascendingOrDescending="UNSPECIFIED" column-ref="COL44" name="ID do Ingrediente da Receita" physicalName="ingrediente_receita_id" />
+    </index>
+   </folder>
+  </table>
+  <relationships>
+   <relationship id="REL52" populated="true" UUID="02cc8314-21d2-427c-945d-5257f6749525" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="false" name="tipo_marmita_marmita_fk" physicalName="tipo_marmita_marmita_fk" pk-table-ref="TAB12" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP53" populated="true" UUID="575d737f-4aad-4ea0-998f-e1a68b019837" fk-column-ref="COL6" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL13" />
+   </relationship>
+   <relationship id="REL54" populated="true" UUID="bc5b9df0-627b-4718-b74e-fa3be74443ed" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="false" name="receita_marmita_fk" physicalName="receita_marmita_fk" pk-table-ref="TAB22" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP55" populated="true" UUID="5a87138f-bb49-4f92-b674-2f472fecb01d" fk-column-ref="COL7" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL23" />
+   </relationship>
+   <relationship id="REL56" populated="true" UUID="6d1f7373-74c6-4b65-954c-3dd1365eb8fa" deferrability="7" deleteRule="3" fk-table-ref="TAB43" fkCardinality="7" identifying="false" name="receita_ingrediente_receita_fk" physicalName="receita_ingrediente_receita_fk" pk-table-ref="TAB22" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP57" populated="true" UUID="0f2ba376-85ba-4528-a85c-caea89d85789" fk-column-ref="COL47" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL23" />
+   </relationship>
+   <relationship id="REL58" populated="true" UUID="268751e0-da3d-4f3e-a662-261c9a03f483" deferrability="7" deleteRule="3" fk-table-ref="TAB43" fkCardinality="7" identifying="false" name="ingrediente_ingrediente_receita_fk" physicalName="ingrediente_ingrediente_receita_fk" pk-table-ref="TAB32" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP59" populated="true" UUID="85cf984c-b551-4e32-869c-f9cbbe58d871" fk-column-ref="COL46" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL33" />
+   </relationship>
+  </relationships>
+ </target-database>
+ <ddl-generator type="ca.sqlpower.architect.ddl.Oracle8DDLGenerator" allow-connection="true"> </ddl-generator>
+ <liquibase-settings useSeparateChangeSets="false" generateId="false" idStart="1"/>
+ <create-kettle-job-settings filePath="" jobName="" schemaName="" kettleJoinType="0" savingToFile="true" />
+ <play-pen zoom="1.0" viewportX="0" viewportY="0" relationship-style="rectilinear" names-displayLogicalNames="true" showPrimaryTag="true" showForeignTag="true" showAlternateTag="true" columnVisibility="ALL" relationshipLabelVisibility="true">
+  <table-pane table-ref="TAB1" x="86" y="82" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB12" x="44" y="324" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB22" x="533" y="80" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB32" x="215" y="637" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB43" x="445" y="338" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-link relationship-ref="REL52" pkConnection="0.5235457063711911" fkConnection="0.4722222222222222" rLineColor="0x2e3436" pkLabelText="" fkLabelText="" orientation="72"/>
+  <table-link relationship-ref="REL54" pkConnection="0.5658914728682171" fkConnection="0.42567567567567566" rLineColor="0x2e3436" pkLabelText="" fkLabelText="" orientation="18"/>
+  <table-link relationship-ref="REL58" pkConnection="0.18541033434650456" fkConnection="0.72" rLineColor="0x2e3436" pkLabelText="" fkLabelText="" orientation="72"/>
+  <table-link relationship-ref="REL56" pkConnection="0.42901234567901236" fkConnection="0.5475" rLineColor="0x2e3436" pkLabelText="" fkLabelText="" orientation="132"/>
+ </play-pen>
+ <critic-manager>
+  <critic-grouping platformType="Generic" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.PrimaryKeyCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.RelationshipMappingTypeCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.EmptyRelationshipCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.AlphaNumericNameCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.AlphaNumericSequenceNameCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SetDefaultOnColumnWithNoDefaultCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SetNullOnNonNullableColumnCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.DuplicateNameCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="DB2" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.DB2UnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="H2" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.H2UnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="HSQLDB" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.HSQLDBUnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="MySQL" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.MySQLCommentCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.MySQLReservedWordsCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.MySQLUnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="Oracle" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.OraclePhysicalNameCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.OracleReservedWordsCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.OracleUnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="PostgreSQL" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.PostgreSQLReservedWordsCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="SQL Server" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SQLServerUnsupportedFeaturesCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SQLServerReservedWordsCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="SQL Server 2000" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SQLServer2000UnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="SQL Server 2005" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SQLServer2005UnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+ </critic-manager>
+ <profiles topNCount="10">
+  </profiles>
+  <olap>
+  </olap>
+  <olap-gui>
+  </olap-gui>
+</architect-project>

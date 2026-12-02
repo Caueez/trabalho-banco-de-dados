@@ -1,0 +1,405 @@
+-- Criacao de tabelas
+
+CREATE TABLE ingrediente (
+                ingrediente_id NUMBER(10) NOT NULL,
+                nome_ingrediente VARCHAR2(255) NOT NULL,
+                unidade_medida VARCHAR2(2) NOT NULL,
+                preco_unitario NUMBER(10,4) NOT NULL,
+                descricao VARCHAR2(255) NOT NULL,
+                ativo NUMBER NOT NULL,
+                data_criacao DATE NOT NULL,
+                data_atualizacao DATE NOT NULL,
+                CONSTRAINT INGREDIENTE_ID PRIMARY KEY (ingrediente_id)
+);
+
+
+CREATE TABLE receita (
+                receita_id NUMBER(10) NOT NULL,
+                nome_receita VARCHAR2(255) NOT NULL,
+                descricao VARCHAR2(255) NOT NULL,
+                tempo_preparo_min NUMBER(5) NOT NULL,
+                ativo NUMBER NOT NULL,
+                data_criacao DATE NOT NULL,
+                data_atualizacao DATE NOT NULL,
+                CONSTRAINT RECEITA_ID PRIMARY KEY (receita_id)
+);
+
+
+CREATE TABLE ingrediente_receita (
+                ingrediente_receita_id NUMBER(10) NOT NULL,
+                quantidade NUMBER(6,3) NOT NULL,
+                ingrediente_id NUMBER(10) NOT NULL,
+                receita_id NUMBER(10) NOT NULL,
+                data_criacao DATE NOT NULL,
+                data_atualizacao DATE NOT NULL,
+                CONSTRAINT INGREDIENTE_RECEITA_ID PRIMARY KEY (ingrediente_receita_id)
+);
+
+
+CREATE TABLE tipo_marmita (
+                tipo_marmita_id NUMBER(10) NOT NULL,
+                nome_tipo VARCHAR2(255) NOT NULL,
+                peso_marmita NUMBER(6,3) NOT NULL,
+                descricao VARCHAR2(255) NOT NULL,
+                ativo NUMBER NOT NULL,
+                data_criacao DATE NOT NULL,
+                data_atualizacao DATE NOT NULL,
+                CONSTRAINT TIPO_MARMITA_ID PRIMARY KEY (tipo_marmita_id)
+);
+
+
+CREATE TABLE marmita (
+                marmita_id NUMBER(10) NOT NULL,
+                nome_marmita VARCHAR2(255) NOT NULL,
+                disponivel NUMBER NOT NULL,
+                preco_venda NUMBER(6,2) NOT NULL,
+                tipo_marmita_id NUMBER(10) NOT NULL,
+                receita_id NUMBER(10) NOT NULL,
+                data_criacao DATE NOT NULL,
+                data_atualizacao DATE NOT NULL,
+                CONSTRAINT MARMITA_ID PRIMARY KEY (marmita_id)
+);
+
+
+ALTER TABLE ingrediente_receita ADD CONSTRAINT INGREDIENTE_INGREDIENTE_REC145
+FOREIGN KEY (ingrediente_id)
+REFERENCES ingrediente (ingrediente_id)
+NOT DEFERRABLE;
+
+ALTER TABLE marmita ADD CONSTRAINT RECEITA_MARMITA_FK
+FOREIGN KEY (receita_id)
+REFERENCES receita (receita_id)
+NOT DEFERRABLE;
+
+ALTER TABLE ingrediente_receita ADD CONSTRAINT RECEITA_INGREDIENTE_RECEITA_FK
+FOREIGN KEY (receita_id)
+REFERENCES receita (receita_id)
+NOT DEFERRABLE;
+
+ALTER TABLE marmita ADD CONSTRAINT TIPO_MARMITA_MARMITA_FK
+FOREIGN KEY (tipo_marmita_id)
+REFERENCES tipo_marmita (tipo_marmita_id)
+NOT DEFERRABLE;
+
+
+
+-- Alteracoes e indices
+
+
+ALTER TABLE ingrediente
+ADD CONSTRAINT CK_ING_PRECO CHECK (preco_unitario > 0);
+
+ALTER TABLE ingrediente
+ADD CONSTRAINT CK_ING_ATIVO CHECK (ativo IN (0, 1));
+
+ALTER TABLE receita
+ADD CONSTRAINT CK_REC_TEMPO CHECK (tempo_preparo_min > 0);
+
+ALTER TABLE receita
+ADD CONSTRAINT CK_REC_ATIVO CHECK (ativo IN (0, 1));
+
+ALTER TABLE tipo_marmita
+ADD CONSTRAINT CK_TIPO_PESO CHECK (peso_marmita > 0);
+
+ALTER TABLE tipo_marmita
+ADD CONSTRAINT CK_TIPO_ATIVO CHECK (ativo IN (0, 1));
+
+ALTER TABLE marmita
+ADD CONSTRAINT CK_MAR_PRECO CHECK (preco_venda > 0);
+
+ALTER TABLE marmita
+ADD CONSTRAINT CK_MAR_DISPONIVEL CHECK (disponivel IN (0, 1));
+
+ALTER TABLE ingrediente_receita
+ADD CONSTRAINT CK_IR_QUANTIDADE CHECK (quantidade > 0);
+
+ALTER TABLE ingrediente_receita
+ADD CONSTRAINT UK_IR_RECEITA_INGREDIENTE UNIQUE (receita_id, ingrediente_id);
+
+
+
+CREATE INDEX IX_MARMITA_TIPO
+ON marmita (tipo_marmita_id);
+
+CREATE INDEX IX_MARMITA_RECEITA
+ON marmita (receita_id);
+
+CREATE INDEX IX_IR_INGREDIENTE
+ON ingrediente_receita (ingrediente_id);
+
+CREATE INDEX IX_MARMITA_DISPONIVEL
+ON marmita (disponivel);
+
+CREATE INDEX IX_INGREDIENTE_ATIVO
+ON ingrediente (ativo);
+
+CREATE INDEX IX_RECEITA_ATIVO
+ON receita (ativo);
+
+
+
+-- Inserindo dados
+
+INSERT INTO tipo_marmita (
+    tipo_marmita_id, nome_tipo, peso_marmita, descricao, ativo,
+    data_criacao, data_atualizacao
+) VALUES (
+    1, 'TRADICIONAL', 450,
+    'Refeicao completa com arroz integral e proteina grelhada.', 1,
+    DATE '2024-08-15', DATE '2024-08-15'
+);
+
+INSERT INTO tipo_marmita (
+    tipo_marmita_id, nome_tipo, peso_marmita, descricao, ativo,
+    data_criacao, data_atualizacao
+) VALUES (
+    2, 'FITNESS ALTA PROTEINA', 400,
+    'Marmita com maior proporcao de proteina e acompanhamentos leves.', 1,
+    DATE '2024-11-15', DATE '2024-11-15'
+);
+
+INSERT INTO receita (
+    receita_id, nome_receita, descricao, tempo_preparo_min, ativo,
+    data_criacao, data_atualizacao
+) VALUES (
+    10, 'Frango grelhado com arroz integral',
+    'Receita com peito de frango grelhado e porcao de arroz integral.',
+    35, 1, DATE '2024-08-15', DATE '2024-08-15'
+);
+
+INSERT INTO receita (
+    receita_id, nome_receita, descricao, tempo_preparo_min, ativo,
+    data_criacao, data_atualizacao
+) VALUES (
+    11, 'Frango com arroz integral e ervas',
+    'Variacao de frango grelhado com arroz integral e temperos naturais.',
+    40, 1, DATE '2024-11-15', DATE '2024-11-15'
+);
+
+INSERT INTO ingrediente (
+    ingrediente_id, nome_ingrediente, unidade_medida,
+    preco_unitario, descricao, ativo, data_criacao, data_atualizacao
+) VALUES (
+    101, 'Arroz integral', 'G', 0.0080,
+    'Grao integral cru utilizado como acompanhamento das marmitas.', 1,
+    DATE '2024-08-15', DATE '2024-08-15'
+);
+
+INSERT INTO ingrediente (
+    ingrediente_id, nome_ingrediente, unidade_medida,
+    preco_unitario, descricao, ativo, data_criacao, data_atualizacao
+) VALUES (
+    102, 'Peito de frango', 'G', 0.0250,
+    'Peito de frango sem pele e sem osso utilizado como proteina principal.', 1,
+    DATE '2024-11-15', DATE '2024-11-15'
+);
+
+INSERT INTO marmita (
+    marmita_id, nome_marmita, disponivel, preco_venda,
+    tipo_marmita_id, receita_id, data_criacao, data_atualizacao
+) VALUES (
+    1001, 'Marmita tradicional de frango com arroz integral',
+    1, 24.90, 1, 10, DATE '2024-08-15', DATE '2024-08-15'
+);
+
+INSERT INTO marmita (
+    marmita_id, nome_marmita, disponivel, preco_venda,
+    tipo_marmita_id, receita_id, data_criacao, data_atualizacao
+) VALUES (
+    1002, 'Marmita fitness de frango grelhado com arroz integral',
+    1, 29.90, 2, 11, DATE '2024-11-15', DATE '2024-11-15'
+);
+
+INSERT INTO ingrediente_receita (
+    ingrediente_receita_id, quantidade, ingrediente_id, receita_id,
+    data_criacao, data_atualizacao
+) VALUES (
+    201, 150.000, 101, 10, DATE '2024-08-15', DATE '2024-08-15'
+);
+
+INSERT INTO ingrediente_receita (
+    ingrediente_receita_id, quantidade, ingrediente_id, receita_id,
+    data_criacao, data_atualizacao
+) VALUES (
+    202, 120.000, 102, 10, DATE '2024-08-15', DATE '2024-08-15'
+);
+
+
+
+-- Atualizando dados
+
+
+UPDATE marmita
+SET preco_venda = preco_venda * 1.05
+WHERE MOD(marmita_id, 2) = 0;
+
+SELECT marmita_id, nome_marmita, preco_venda
+FROM marmita
+WHERE MOD(marmita_id, 2) = 0;
+
+
+
+-- Deletando dados
+
+SELECT ingrediente_receita_id, receita_id, ingrediente_id, data_atualizacao
+FROM ingrediente_receita
+WHERE data_atualizacao < SYSDATE - 90;
+
+DELETE FROM ingrediente_receita
+WHERE data_atualizacao < SYSDATE - 90;
+
+SELECT COUNT(*) AS total_restante
+FROM ingrediente_receita;
+
+
+
+-- Selects
+
+-- Funcoes de conversao de numeros, datas e texto.
+
+SELECT
+    nome_ingrediente,
+    UPPER(nome_ingrediente) AS nome_maiusculo,
+    LOWER(nome_ingrediente) AS nome_minusculo,
+    INITCAP(nome_ingrediente) AS nome_formatado,
+    LENGTH(nome_ingrediente) AS tamanho_nome,
+    SUBSTR(nome_ingrediente, 1, 10) AS primeiros_10_caracteres
+FROM ingrediente;
+
+SELECT
+    nome_ingrediente,
+    preco_unitario,
+    ROUND(preco_unitario, 3) AS preco_arredondado,
+    TRUNC(preco_unitario, 3) AS preco_truncado,
+    CEIL(preco_unitario) AS teto_preco,
+    FLOOR(preco_unitario) AS piso_preco,
+    ABS(preco_unitario - 1) AS distancia_de_um
+FROM ingrediente;
+
+SELECT
+    ingrediente_id,
+    data_atualizacao,
+    ADD_MONTHS(data_atualizacao, 1) AS data_mais_um_mes,
+    MONTHS_BETWEEN(SYSDATE, data_atualizacao) AS meses_desde_atualizacao,
+    LAST_DAY(data_atualizacao) AS ultimo_dia_do_mes,
+    TRUNC(data_atualizacao, 'MM') AS primeiro_dia_do_mes,
+    ROUND(data_atualizacao, 'MM') AS data_arredondada_para_mes
+FROM ingrediente;
+
+SELECT
+    ingrediente_id,
+    TO_DATE('15/08/2024', 'DD/MM/YYYY') AS data_convertida,
+    TO_CHAR(data_atualizacao, 'DD/MM/YYYY') AS data_em_texto,
+    TO_NUMBER('12345') AS texto_para_numero,
+    CAST(preco_unitario AS VARCHAR2(30)) AS preco_em_texto,
+    TO_TIMESTAMP('2024-08-15 12:30:00', 'YYYY-MM-DD HH24:MI:SS') AS data_hora_convertida
+FROM ingrediente;
+
+SELECT
+    unidade_medida,
+    SUM(preco_unitario) AS soma_precos_unitarios,
+    COUNT(*) AS quantidade_ingredientes,
+    AVG(preco_unitario) AS media_precos_unitarios,
+    MIN(preco_unitario) AS menor_preco_unitario,
+    MAX(preco_unitario) AS maior_preco_unitario
+FROM ingrediente
+GROUP BY unidade_medida;
+
+
+-- Join entre datas de atualizacao
+
+SELECT
+    m.marmita_id,
+    m.nome_marmita,
+    m.preco_venda,
+    m.data_atualizacao AS atualizacao_marmita,
+    r.receita_id,
+    r.nome_receita,
+    r.tempo_preparo_min,
+    r.data_atualizacao AS atualizacao_receita
+FROM marmita m
+INNER JOIN receita r
+    ON r.receita_id = m.receita_id
+WHERE m.data_atualizacao >= DATE '2024-07-01'
+  AND m.data_atualizacao < DATE '2024-12-01'
+  AND r.data_atualizacao >= DATE '2024-07-01'
+  AND r.data_atualizacao < DATE '2024-12-01'
+ORDER BY m.data_atualizacao, m.marmita_id;
+
+
+
+-- Join entre tabelas com textos
+
+
+SELECT
+    m.marmita_id,
+    m.nome_marmita,
+    t.tipo_marmita_id,
+    t.nome_tipo,
+    t.descricao AS descricao_tipo,
+    r.receita_id,
+    r.nome_receita,a
+    r.descricao AS descricao_receita
+FROM marmita m
+INNER JOIN tipo_marmita t
+    ON t.tipo_marmita_id = m.tipo_marmita_id
+INNER JOIN receita r
+    ON r.receita_id = m.receita_id
+WHERE LENGTH(m.nome_marmita) > 20
+   OR LENGTH(t.nome_tipo) > 20
+   OR LENGTH(t.descricao) > 20
+   OR LENGTH(r.nome_receita) > 20
+   OR LENGTH(r.descricao) > 20
+ORDER BY m.marmita_id;
+
+
+
+-- Join com funcoes e grupos por data
+
+SELECT
+    ir.data_atualizacao,
+    COUNT(*) AS quantidade_de_componentes,
+    COUNT(DISTINCT r.receita_id) AS quantidade_de_receitas,
+    COUNT(DISTINCT i.ingrediente_id) AS quantidade_de_ingredientes,
+    SUM(ir.quantidade) AS quantidade_total_ingredientes,
+    AVG(ir.quantidade) AS quantidade_media,
+    MIN(ir.quantidade) AS menor_quantidade,
+    MAX(ir.quantidade) AS maior_quantidade
+FROM receita r
+INNER JOIN ingrediente_receita ir
+    ON ir.receita_id = r.receita_id
+INNER JOIN ingrediente i
+    ON i.ingrediente_id = ir.ingrediente_id
+GROUP BY ir.data_atualizacao
+HAVING COUNT(*) > 1
+ORDER BY ir.data_atualizacao;
+
+
+
+-- Centralizacao de texto
+
+SELECT
+    nome_tipo,
+    RPAD(
+        LPAD(
+            SUBSTR(nome_tipo, 1, 60),
+            LENGTH(SUBSTR(nome_tipo, 1, 60))
+                + FLOOR((60 - LENGTH(SUBSTR(nome_tipo, 1, 60))) / 2),
+            '*'
+        ),
+        60,
+        '*'
+    ) AS nome_centralizado_60,
+    LENGTH(
+        RPAD(
+            LPAD(
+                SUBSTR(nome_tipo, 1, 60),
+                LENGTH(SUBSTR(nome_tipo, 1, 60))
+                    + FLOOR((60 - LENGTH(SUBSTR(nome_tipo, 1, 60))) / 2),
+                '*'
+            ),
+            60,
+            '*'
+        )
+    ) AS total_caracteres
+FROM tipo_marmita;
